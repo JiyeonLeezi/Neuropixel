@@ -85,6 +85,29 @@ rec, binName, params
 
 The file name contains `BIN_MS` and `SMOOTH_SIGMA_BINS`, so changing those settings creates a **new file** and leaves the old one in place.
 
+
+```
+rat20_rec1_bin10ms_smooth0.pkl
+├─ "data"                       <- main results
+│   └─ 2                        <- cluster ID (int)
+│       └─ 50.0                 <- speed [mm/s] (float)
+│           └─ "-45to135"       <- angle pair "<forward>to<return>"
+│               ├─ "t"          time axis [s] (forward start = 0)
+│               ├─ "mean_spk"   mean over trials (spike count / bin)
+│               ├─ "mean_rate"  mean over trials (Hz)
+│               ├─ "n_trials"   number of trials used (usually 10)
+│               ├─ "win_start", "win_end"   trial window start / end [s] (one value per trial)
+│               └─ "fwd_start", "fwd_end", "ret_start", "ret_end"   move start / end [s] (one value per trial)
+├─ "rec"           "rec1"
+├─ "binName"       recording name (e.g. rat20_ap3000_ml4600_dv800_g0_t0)
+├─ "csvName"       CSV file that was used
+├─ "csv_rule"      how the CSV was found (CSV_MAP / folder / name / rows+time)
+├─ "sync_slope", "sync_offset"   imec -> nidq clock fit
+└─ "params"        BIN_MS, SMOOTH_SIGMA_BINS, PRE_S, POST_S, MAX_GAP_S,
+                   MOVE_EDGE_FRAC, EXTRA_MARGIN_S, thr_up, thr_down, time_ref
+
+```
+
 ## How to load
 
 Files 1–3 were written by `save_pkl`, which converts the attribute-access objects (`Struct`) into plain dicts. Read them with `load_pkl` to get `.` access back. File 4 is a plain dict written directly with `pickle.dump`.
